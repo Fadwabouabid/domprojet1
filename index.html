@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier Simple</title>
+</head>
+<body style="font-family: Arial; background:#f2f2f2; padding:40px;">
+
+  <h1 style="text-align:center;">Mon Panier</h1>
+
+  <div id="cart" style="width:400px; margin:auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1)">
+    
+    <div class="item" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div>
+        <h3>T-shirt</h3>
+        <p>Prix : <span class="price">20</span> €</p>
+        <button class="minus">-</button>
+        <span class="qty">1</span>
+        <button class="plus">+</button>
+      </div>
+      <button class="delete"></button>
+    </div>
+
+    <div class="item" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div>
+        <h3>Jeans</h3>
+        <p>Prix : <span class="price">40</span> €</p>
+        <button class="minus">-</button>
+        <span class="qty">1</span>
+        <button class="plus">+</button>
+      </div>
+      <button class="delete"></button>
+    </div>
+
+    <h2 style="text-align:right;">Total : <span id="total">0</span> €</h2>
+  </div>
+
+  <script>
+    const plusBtns = document.querySelectorAll(".plus");
+    const minusBtns = document.querySelectorAll(".minus");
+    const deleteBtns = document.querySelectorAll(".delete");
+    const totalSpan = document.getElementById("total");
+
+    function updateTotal() {
+      let total = 0;
+      document.querySelectorAll(".item").forEach(item => {
+        const price = parseFloat(item.querySelector(".price").textContent);
+        const qty = parseInt(item.querySelector(".qty").textContent);
+        total += price * qty;
+      });
+      totalSpan.textContent = total;
+    }
+
+    plusBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qty = btn.parentNode.querySelector(".qty");
+        qty.textContent = parseInt(qty.textContent) + 1;
+        updateTotal();
+      });
+    });
+
+    minusBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qty = btn.parentNode.querySelector(".qty");
+        if (parseInt(qty.textContent) > 1) {
+          qty.textContent = parseInt(qty.textContent) - 1;
+          updateTotal();
+        }
+      });
+    });
+
+    deleteBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentNode.remove();
+        updateTotal();
+      });
+    });
+
+    updateTotal();
+  </script>
+</body>
+</html>
